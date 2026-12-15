@@ -5,24 +5,45 @@
   align-items: start;
 }
 
+.perfil__banner {
+  height: 80px;
+  background: var(--accent-soft);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  margin: -20px -20px 0;
+  position: relative;
+}
+
+.perfil__avatar-wrap {
+  position: absolute;
+  bottom: -32px;
+  left: 20px;
+  border: 3px solid var(--surface-card);
+  border-radius: 50%;
+}
+
 .perfil__identidade {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+  margin-top: 40px;
   padding-bottom: 20px;
   margin-bottom: 20px;
   border-bottom: 1px solid var(--border);
 }
 
-.perfil__edit { flex: 1; max-width: 360px; }
+.perfil__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
 
-.perfil__nome { font-size: 22px; }
+.perfil__edit { max-width: 360px; }
+
+.perfil__nome { font-size: 22px; margin: 0; }
 .perfil__email { font-size: 14px; color: var(--text-muted); }
 .perfil__cargo {
   display: inline-block;
-  margin-top: 8px;
-  font-size: 12px;
+  margin-top: 6px;
+  font-size: 11px;
   text-transform: uppercase;
+  letter-spacing: 0.05em;
   color: var(--accent);
 }
 

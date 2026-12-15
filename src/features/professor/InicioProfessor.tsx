@@ -5,9 +5,10 @@ import { Card } from '../../shared/components/Card';
 import { StatCard } from '../../shared/components/StatCard';
 import { StatusChip } from '../../shared/components/StatusChip';
 import { EmptyState } from '../../shared/components/EmptyState';
+import { Icon } from '../../shared/components/Icon';
 import { useDomain } from '../../shared/data/domain.store';
 import { useSession } from '../auth/session.store';
-import { dataPorExtenso, primeiroNome } from '../../shared/format';
+import { dataPorExtenso, dataCurta, primeiroNome } from '../../shared/format';
 import type { CourseStatus } from '../../shared/types';
 import './PainelProfessor.css';
 
@@ -27,6 +28,7 @@ export function InicioProfessor() {
   const ocupacao = vagasTotal ? Math.round((vagasOcupadas / vagasTotal) * 100) : 0;
 
   const pendentes = inscricoes.filter(i => i.status === 'PENDENTE').length;
+  const deferidas = inscricoes.filter(i => i.status === 'DEFERIDA').length;
 
   // Visibilidade: turmas mais cheias primeiro, para acompanhar quais estão lotando.
   const porOcupacao = [...cursos]
@@ -37,6 +39,10 @@ export function InicioProfessor() {
   const porStatus = ORDEM_STATUS
     .map(status => ({ status, total: cursos.filter(c => c.status === status).length }))
     .filter(linha => linha.total > 0);
+
+  const inscricoesRecentes = [...inscricoes]
+    .sort((a, b) => b.data.localeCompare(a.data))
+    .slice(0, 6);
 
   return (
     <div className="painel-prof">
@@ -71,7 +77,7 @@ export function InicioProfessor() {
           label="Inscrições pendentes"
           value={pendentes}
           valueColor={pendentes ? 'var(--status-pending)' : undefined}
-          hint="somando todos os cursos"
+          hint={`${deferidas} deferidas`}
         />
       </div>
 
@@ -109,20 +115,46 @@ export function InicioProfessor() {
           )}
         </Card>
 
-        <Card title="Situação dos cursos">
-          {porStatus.length === 0 ? (
-            <EmptyState icon="inbox" title="Sem cursos para resumir" />
-          ) : (
-            <ul className="painel-prof__status-list">
-              {porStatus.map(({ status, total }) => (
-                <li className="painel-prof__status-item" key={status}>
-                  <StatusChip status={status} />
-                  <span className="painel-prof__status-count">{total}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Card>
+        <div className="painel-prof__col-right">
+          <Card title="Situação dos cursos">
+            {porStatus.length === 0 ? (
+              <EmptyState icon="inbox" title="Sem cursos para resumir" />
+            ) : (
+              <ul className="painel-prof__status-list">
+                {porStatus.map(({ status, total }) => (
+                  <li className="painel-prof__status-item" key={status}>
+                    <StatusChip status={status} />
+                    <span className="painel-prof__status-count">{total}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+
+          <Card title="Inscrições recentes" rightAction={<button type="button" onClick={() => nav('/cursos')}>Ver cursos</button>}>
+            {inscricoesRecentes.length === 0 ? (
+              <EmptyState icon="inbox" title="Nenhuma inscrição" />
+            ) : (
+              <ul className="painel-prof__insc-list">
+                {inscricoesRecentes.map(i => (
+                  <li className="painel-prof__insc-item" key={i.id}>
+                    <div className="painel-prof__insc-info">
+                      <span className="painel-prof__insc-aluno">{i.alunoNome}</span>
+                      <span className="painel-prof__insc-curso">{i.cursoNome}</span>
+                    </div>
+                    <div className="painel-prof__insc-meta">
+                      <StatusChip status={i.status} size="sm" />
+                      <span className="painel-prof__insc-data">
+                        <Icon name="calendar_today" size={12} color="var(--text-muted)" />
+                        {dataCurta(i.data)}
+                      </span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+        </div>
       </div>
     </div>
   );

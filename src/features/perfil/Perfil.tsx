@@ -74,23 +74,28 @@ export function Perfil() {
 
       <div className="perfil">
         <Card className="perfil__conta">
+          <div className="perfil__banner">
+            <div className="perfil__avatar-wrap">
+              <Avatar initials={user.initials} size={80} />
+            </div>
+          </div>
+
           <div className="perfil__identidade">
-            <Avatar initials={user.initials} size={72} />
             {editando ? (
               <div className="form-stack perfil__edit">
                 <Input label="Nome" value={nome} onChange={e => setNome(e.target.value)} error={nomeInvalido ? 'Informe seu nome.' : undefined} />
                 <Input label="E-mail" type="email" value={email} onChange={e => setEmail(e.target.value)} error={emailInvalido ? 'E-mail inválido.' : undefined} />
               </div>
             ) : (
-              <div>
+              <div className="perfil__info">
                 <h2 className="perfil__nome">{user.name}</h2>
                 <span className="perfil__email">{user.email}</span>
-                <div><span className="perfil__cargo mono">{ROLE_LABEL[user.role]}</span></div>
+                <span className="perfil__cargo mono">{ROLE_LABEL[user.role]}</span>
               </div>
             )}
           </div>
 
-          {!editando && (
+          {!editando && campos.length > 0 && (
             <dl className="perfil__dados">
               {campos.map(c => (
                 <div key={c.label}>

@@ -6,3 +6,7 @@
   cursor: pointer;
   background: transparent;
 }
+
+[data-theme="dark"] .select__input {
+  color-scheme: dark;
+}
