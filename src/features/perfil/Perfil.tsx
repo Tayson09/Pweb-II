@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { PageHeader } from '../../shared/components/PageHeader';
 import { Card } from '../../shared/components/Card';
@@ -33,6 +33,22 @@ export function Perfil() {
   const [nome, setNome] = useState(user.name);
   const [email, setEmail] = useState(user.email);
   const [senha, setSenha] = useState('');
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  function escolherFoto(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (!file.type.startsWith('image/')) return;
+    if (file.size > 2 * 1024 * 1024) return;
+    const reader = new FileReader();
+    reader.onload = () => login({ ...user, avatar: reader.result as string });
+    reader.readAsDataURL(file);
+  }
+
+  function removerFoto() {
+    login({ ...user, avatar: undefined });
+  }
 
   const senhaCurta = senha.length > 0 && senha.length < 8;
   const nomeInvalido = editando && nome.trim().length === 0;
@@ -76,7 +92,16 @@ export function Perfil() {
         <Card className="perfil__conta">
           <div className="perfil__banner">
             <div className="perfil__avatar-wrap">
-              <Avatar initials={user.initials} size={80} />
+              <Avatar initials={user.initials} size={80} src={user.avatar} />
+              <button
+                type="button"
+                className="perfil__avatar-btn"
+                title="Trocar foto"
+                onClick={() => fileRef.current?.click()}
+              >
+                <Icon name="photo_camera" size={14} color="#fff" />
+              </button>
+              <input ref={fileRef} type="file" accept="image/*" hidden onChange={escolherFoto} />
             </div>
           </div>
 
@@ -113,7 +138,12 @@ export function Perfil() {
                 <Button leftIcon="check" disabled={nomeInvalido || emailInvalido} onClick={salvar}>Salvar</Button>
               </>
             ) : (
-              <Button variant="secondary" leftIcon="edit" onClick={() => setEditando(true)}>Editar perfil</Button>
+              <>
+                <Button variant="secondary" leftIcon="edit" onClick={() => setEditando(true)}>Editar perfil</Button>
+                {user.avatar && (
+                  <Button variant="secondary" leftIcon="no_photography" onClick={removerFoto}>Remover foto</Button>
+                )}
+              </>
             )}
           </div>
         </Card>

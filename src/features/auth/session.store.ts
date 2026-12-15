@@ -10,6 +10,7 @@ export type User = {
   siape?: string;
   matricula?: string;
   criadoEm?: string;
+  avatar?: string;
 };
 
 type SessionState = {
