@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { PageHeader } from '../../shared/components/PageHeader';
 import { Card } from '../../shared/components/Card';
@@ -33,6 +33,22 @@ export function Perfil() {
   const [nome, setNome] = useState(user.name);
   const [email, setEmail] = useState(user.email);
   const [senha, setSenha] = useState('');
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  function escolherFoto(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (!file.type.startsWith('image/')) return;
+    if (file.size > 2 * 1024 * 1024) return;
+    const reader = new FileReader();
+    reader.onload = () => login({ ...user, avatar: reader.result as string });
+    reader.readAsDataURL(file);
+  }
+
+  function removerFoto() {
+    login({ ...user, avatar: undefined });
+  }
 
   const senhaCurta = senha.length > 0 && senha.length < 8;
   const nomeInvalido = editando && nome.trim().length === 0;
@@ -74,23 +90,37 @@ export function Perfil() {
 
       <div className="perfil">
         <Card className="perfil__conta">
+          <div className="perfil__banner">
+            <div className="perfil__avatar-wrap">
+              <Avatar initials={user.initials} size={80} src={user.avatar} />
+              <button
+                type="button"
+                className="perfil__avatar-btn"
+                title="Trocar foto"
+                onClick={() => fileRef.current?.click()}
+              >
+                <Icon name="photo_camera" size={14} color="#fff" />
+              </button>
+              <input ref={fileRef} type="file" accept="image/*" hidden onChange={escolherFoto} />
+            </div>
+          </div>
+
           <div className="perfil__identidade">
-            <Avatar initials={user.initials} size={72} />
             {editando ? (
               <div className="form-stack perfil__edit">
                 <Input label="Nome" value={nome} onChange={e => setNome(e.target.value)} error={nomeInvalido ? 'Informe seu nome.' : undefined} />
                 <Input label="E-mail" type="email" value={email} onChange={e => setEmail(e.target.value)} error={emailInvalido ? 'E-mail inválido.' : undefined} />
               </div>
             ) : (
-              <div>
+              <div className="perfil__info">
                 <h2 className="perfil__nome">{user.name}</h2>
                 <span className="perfil__email">{user.email}</span>
-                <div><span className="perfil__cargo mono">{ROLE_LABEL[user.role]}</span></div>
+                <span className="perfil__cargo mono">{ROLE_LABEL[user.role]}</span>
               </div>
             )}
           </div>
 
-          {!editando && (
+          {!editando && campos.length > 0 && (
             <dl className="perfil__dados">
               {campos.map(c => (
                 <div key={c.label}>
@@ -108,7 +138,12 @@ export function Perfil() {
                 <Button leftIcon="check" disabled={nomeInvalido || emailInvalido} onClick={salvar}>Salvar</Button>
               </>
             ) : (
-              <Button variant="secondary" leftIcon="edit" onClick={() => setEditando(true)}>Editar perfil</Button>
+              <>
+                <Button variant="secondary" leftIcon="edit" onClick={() => setEditando(true)}>Editar perfil</Button>
+                {user.avatar && (
+                  <Button variant="secondary" leftIcon="no_photography" onClick={removerFoto}>Remover foto</Button>
+                )}
+              </>
             )}
           </div>
         </Card>
