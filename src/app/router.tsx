@@ -18,6 +18,8 @@ import { InscricoesPage } from '../features/deppi/InscricoesPage';
 import { ProfessoresPage } from '../features/deppi/ProfessoresPage';
 import { NovoProfessor } from '../features/deppi/NovoProfessor';
 import { ProfessorDetalhe } from '../features/deppi/ProfessorDetalhe';
+import { AlunosPage } from '../features/deppi/AlunosPage';
+import { AlunoDetalheDeppi } from '../features/deppi/AlunoDetalheDeppi';
 import { CursosAluno } from '../features/aluno/CursosAluno';
 import { CursoDetalheAluno } from '../features/aluno/CursoDetalheAluno';
 import { CursosProfessor } from '../features/professor/CursosProfessor';
@@ -123,6 +125,16 @@ const router = createBrowserRouter([
             path: '/professores/:id',
             element: <RequireRole roles={['DEPPI']} />,
             children: [{ index: true, element: <ProfessorDetalhe /> }],
+          },
+          {
+            path: '/alunos',
+            element: <RequireRole roles={['DEPPI']} />,
+            children: [{ index: true, element: <AlunosPage /> }],
+          },
+          {
+            path: '/alunos/:id',
+            element: <RequireRole roles={['DEPPI']} />,
+            children: [{ index: true, element: <AlunoDetalheDeppi /> }],
           },
 
           {
