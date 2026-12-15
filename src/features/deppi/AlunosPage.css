@@ -1,0 +1,31 @@
+.alunos__filters { display: grid; grid-template-columns: minmax(240px, 420px) minmax(190px, 240px); gap: 12px; margin: 16px 0; }
+.alunos-table-wrap { overflow-x: auto; background: var(--surface-card); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.alunos-table { width: 100%; min-width: 700px; border-collapse: collapse; text-align: left; }
+.alunos-table th, .alunos-table td { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+.alunos-table th { color: var(--text-muted); font-size: 12px; font-weight: 500; background: var(--surface-alt); }
+.alunos-table td { font-size: 13px; }
+.alunos-table tbody tr { cursor: pointer; }
+.alunos-table tbody tr:hover { background: var(--surface-alt); }
+.alunos-table tbody tr:last-child td { border-bottom: 0; }
+.alunos-person { display: flex; align-items: center; gap: 10px; min-width: 270px; }
+.alunos-person span { display: flex; flex-direction: column; gap: 3px; }
+.alunos-person strong { font-weight: 500; }
+.alunos-person small { color: var(--text-muted); font-size: 12px; }
+.alunos-status { color: var(--text-muted); font-weight: 500; }
+.alunos-status--active { color: var(--status-deferred); }
+.alunos-back { display: inline-block; margin-bottom: 16px; padding: 0; border: 0; background: none; color: var(--accent-link); font: inherit; font-size: 13px; cursor: pointer; }
+.alunos-back:hover { text-decoration: underline; }
+.alunos-detail__grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+.alunos-detail__data { display: flex; flex-direction: column; gap: 14px; }
+.alunos-detail__data div { display: flex; justify-content: space-between; gap: 16px; }
+.alunos-detail__data dt { color: var(--text-muted); font-size: 13px; }
+.alunos-detail__data dd { text-align: right; font-size: 13px; font-weight: 500; overflow-wrap: anywhere; }
+.alunos-detail__profile { display: flex; align-items: center; gap: 14px; color: var(--text-muted); font-size: 13px; }
+.alunos-detail__enrollments { margin-top: 16px; }
+.alunos-enrollments { display: flex; flex-direction: column; }
+.alunos-enrollment { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.alunos-enrollment:last-child { border-bottom: 0; }
+.alunos-detail__empty { color: var(--text-muted); font-size: 13px; }
+@media (max-width: 760px) {
+  .alunos__filters, .alunos-detail__grid { grid-template-columns: 1fr; }
+}

@@ -18,6 +18,8 @@ import { InscricoesPage } from '../features/deppi/InscricoesPage';
 import { ProfessoresPage } from '../features/deppi/ProfessoresPage';
 import { NovoProfessor } from '../features/deppi/NovoProfessor';
 import { ProfessorDetalhe } from '../features/deppi/ProfessorDetalhe';
+import { AlunosPage } from '../features/deppi/AlunosPage';
+import { AlunoDetalheDeppi } from '../features/deppi/AlunoDetalheDeppi';
 import { CursosAluno } from '../features/aluno/CursosAluno';
 import { CursoDetalheAluno } from '../features/aluno/CursoDetalheAluno';
 import { CursosProfessor } from '../features/professor/CursosProfessor';
@@ -25,6 +27,8 @@ import { NovoCurso } from '../features/deppi/NovoCurso';
 import { EditarCurso } from '../features/deppi/EditarCurso';
 import { CursoDetalhe } from '../features/professor/CursoDetalhe';
 import { Perfil } from '../features/perfil/Perfil';
+import { MinhasInscricoesPage } from '../features/aluno/MinhasInscricoesPage';
+import { InscricaoDetalheAluno } from '../features/aluno/InscricaoDetalheAluno';
 
 import { useSession } from '../features/auth/session.store';
 import type { Role } from '../shared/routes';
@@ -122,9 +126,27 @@ const router = createBrowserRouter([
             element: <RequireRole roles={['DEPPI']} />,
             children: [{ index: true, element: <ProfessorDetalhe /> }],
           },
+          {
+            path: '/alunos',
+            element: <RequireRole roles={['DEPPI']} />,
+            children: [{ index: true, element: <AlunosPage /> }],
+          },
+          {
+            path: '/alunos/:id',
+            element: <RequireRole roles={['DEPPI']} />,
+            children: [{ index: true, element: <AlunoDetalheDeppi /> }],
+          },
 
-          { path: '/minhas-inscricoes', ...emConstrucao(['ALUNO']) },
-          { path: '/minhas-inscricoes/:id', ...emConstrucao(['ALUNO']) },
+          {
+            path: '/minhas-inscricoes',
+            element: <RequireRole roles={['ALUNO']} />,
+            children: [{ index: true, element: <MinhasInscricoesPage /> }],
+          },
+          {
+            path: '/minhas-inscricoes/:id',
+            element: <RequireRole roles={['ALUNO']} />,
+            children: [{ index: true, element: <InscricaoDetalheAluno /> }],
+          },
 
           { path: '/perfil', element: <Perfil /> },
         ],

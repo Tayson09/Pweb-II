@@ -15,6 +15,7 @@ export const NAV_ITEMS: NavItem[] = [
   { path: '/usuarios',          label: 'Usuários',          icon: 'group',      roles: ['ADMIN'] },
   { path: '/inscricoes',        label: 'Inscrições',        icon: 'fact_check', roles: ['DEPPI'] },
   { path: '/professores',       label: 'Professores',       icon: 'badge',      roles: ['DEPPI'] },
+  { path: '/alunos',            label: 'Alunos',            icon: 'school',     roles: ['DEPPI'] },
   { path: '/minhas-inscricoes', label: 'Minhas inscrições', icon: 'assignment', roles: ['ALUNO'] },
   { path: '/perfil',            label: 'Perfil',            icon: 'person',     roles: ['ALUNO', 'PROFESSOR', 'DEPPI', 'ADMIN'] },
 ];
